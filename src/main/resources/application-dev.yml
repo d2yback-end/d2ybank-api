@@ -1,0 +1,41 @@
+##──────────────────────────────────────────────────────────────
+## D2YBank – Development Profile
+##──────────────────────────────────────────────────────────────
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/d2ybank_dev
+    username: ${DB_USERNAME:d2ybank}
+    password: ${DB_PASSWORD:d2ybank}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 30000
+      connection-timeout: 5000
+      max-lifetime: 600000
+      pool-name: D2YBank-HikariPool
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        generate_statistics: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 4
+          min-idle: 1
+
+logging:
+  level:
+    com.d2y.bank: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
